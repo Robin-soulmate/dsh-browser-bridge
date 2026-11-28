@@ -1,5 +1,8 @@
 # DSH 浏览器操控（Browser Bridge）
 
+[![npm](https://img.shields.io/npm/v/%40robinlover%2Fdsh-browser-bridge?color=2f5bc4)](https://www.npmjs.com/package/@robinlover/dsh-browser-bridge)
+[![CI](https://github.com/Robin-soulmate/dsh-browser-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Robin-soulmate/dsh-browser-bridge/actions/workflows/ci.yml)
+
 让 DSH 在本机接管 Chromium 浏览器（Chrome / Edge / QQ 浏览器）：打开页面、读取内容、点击、输入、截图。
 **全程只走 `127.0.0.1`**，不经过任何云端；不申请 `debugger` 权限。
 
