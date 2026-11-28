@@ -1,0 +1,68 @@
+{
+  "name": "dsh-browser-bridge",
+  "version": "1.0.0",
+  "description": "DSH 浏览器操控：本机 WebSocket 桥 + Chromium 扩展，让鲸鱼娘替你读页面、点按钮、填表单。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "extension",
+    "cordis.patch.yml",
+    "locale",
+    "icon.png",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "icon": "./icon.png",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "browser-automation",
+    "browser-control",
+    "chrome-extension",
+    "edge-extension",
+    "playwright-alternative",
+    "websocket"
+  ],
+  "author": {
+    "name": "Robin-soulmate",
+    "url": "https://github.com/Robin-soulmate"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Robin-soulmate/dsh-browser-bridge.git"
+  },
+  "homepage": "https://github.com/Robin-soulmate/dsh-browser-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/Robin-soulmate/dsh-browser-bridge/issues"
+  },
+  "scripts": {
+    "test": "node tests/protocol.test.mjs",
+    "test:e2e": "node tests/e2e.edge.mjs"
+  }
+}

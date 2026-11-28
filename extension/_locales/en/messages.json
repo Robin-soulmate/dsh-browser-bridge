@@ -1,0 +1,110 @@
+{
+  "appName": {
+    "message": "DSH Browser Control"
+  },
+  "appDesc": {
+    "message": "Let the DSH agent drive your own browser: read pages, click buttons, fill forms, take screenshots. Everything stays on the local loopback interface."
+  },
+  "actionTitle": {
+    "message": "DSH Browser Control"
+  },
+  "commandStop": {
+    "message": "Emergency stop: pause browser control"
+  },
+  "statusConnected": {
+    "message": "Connected"
+  },
+  "statusConnecting": {
+    "message": "Connecting…"
+  },
+  "statusDisconnected": {
+    "message": "Not connected"
+  },
+  "statusPaused": {
+    "message": "Paused"
+  },
+  "statusUnpaired": {
+    "message": "Pairing needed"
+  },
+  "labelCurrentTab": {
+    "message": "Current tab"
+  },
+  "labelControlled": {
+    "message": "Controlled tabs"
+  },
+  "labelAllowControl": {
+    "message": "Allow page control"
+  },
+  "labelAllowControlHint": {
+    "message": "When off, DSH can read the page but cannot click or type"
+  },
+  "labelPairTitle": {
+    "message": "Pairing needed"
+  },
+  "labelPairHint": {
+    "message": "Open DSH → Settings → Browser control, copy the 6-digit code and paste it below."
+  },
+  "labelPairButton": {
+    "message": "Pair"
+  },
+  "labelPairPlaceholder": {
+    "message": "Pairing code"
+  },
+  "labelPairFailed": {
+    "message": "Pairing failed. Check that DSH is running and the code has not expired."
+  },
+  "labelPaired": {
+    "message": "Paired"
+  },
+  "labelNoDsh": {
+    "message": "No DSH yet? Start the DSH desktop app first, then come back here."
+  },
+  "labelServerVersion": {
+    "message": "Server"
+  },
+  "labelUnpair": {
+    "message": "Unpair"
+  },
+  "labelDisconnect": {
+    "message": "Unpair"
+  },
+  "labelRescan": {
+    "message": "Scan again"
+  },
+  "labelFooter": {
+    "message": "Local only · never leaves this machine"
+  },
+  "labelOpenSettings": {
+    "message": "Open DSH settings"
+  },
+  "labelOpenSettingsArrow": {
+    "message": "Open DSH settings ↗"
+  },
+  "labelNoTab": {
+    "message": "This page cannot be controlled (browser internal page)"
+  },
+  "labelAttach": {
+    "message": "Take over"
+  },
+  "labelDetach": {
+    "message": "Release"
+  },
+  "labelAttachHint": {
+    "message": "Controlled pages will be listed here while DSH drives the browser"
+  },
+  "labelEmptyTitle": {
+    "message": "No tab under control yet"
+  },
+  "labelEmptyHint": {
+    "message": "The “Take over” button hands the current page to DSH"
+  },
+  "labelStop": {
+    "message": "Emergency stop"
+  },
+  "labelPageProtected": {
+    "message": "This page is protected (browser internal page, payment page or local admin console) and cannot be taken over"
+  },
+  "labelUntitled": {
+    "message": "Untitled tab"
+  }
+}

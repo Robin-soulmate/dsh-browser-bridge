@@ -1,0 +1,110 @@
+{
+  "appName": {
+    "message": "DSH 浏览器操控"
+  },
+  "appDesc": {
+    "message": "让 DSH 智能体操作你自己的浏览器：读页面、点按钮、填表单、截图。所有通信只走本机回环地址。"
+  },
+  "actionTitle": {
+    "message": "DSH 浏览器操控"
+  },
+  "commandStop": {
+    "message": "紧急停止：暂停浏览器操控"
+  },
+  "statusConnected": {
+    "message": "已连接"
+  },
+  "statusConnecting": {
+    "message": "连接中…"
+  },
+  "statusDisconnected": {
+    "message": "未连接"
+  },
+  "statusPaused": {
+    "message": "已暂停"
+  },
+  "statusUnpaired": {
+    "message": "需要配对"
+  },
+  "labelCurrentTab": {
+    "message": "当前标签页"
+  },
+  "labelControlled": {
+    "message": "受控标签页"
+  },
+  "labelAllowControl": {
+    "message": "允许操作页面"
+  },
+  "labelAllowControlHint": {
+    "message": "关掉后 DSH 只能读取，不能点击输入"
+  },
+  "labelPairTitle": {
+    "message": "需要配对"
+  },
+  "labelPairHint": {
+    "message": "在 DSH 的「设置 → 浏览器操控」里生成 6 位配对码，填在下面。"
+  },
+  "labelPairButton": {
+    "message": "配对"
+  },
+  "labelPairPlaceholder": {
+    "message": "配对码"
+  },
+  "labelPairFailed": {
+    "message": "配对失败，请确认 DSH 正在运行、配对码未过期"
+  },
+  "labelPaired": {
+    "message": "已配对"
+  },
+  "labelNoDsh": {
+    "message": "还没有装 DSH？先打开 DSH 桌面端，再回到这里配对。"
+  },
+  "labelServerVersion": {
+    "message": "服务版本"
+  },
+  "labelUnpair": {
+    "message": "解除配对"
+  },
+  "labelDisconnect": {
+    "message": "断开配对"
+  },
+  "labelRescan": {
+    "message": "重新查找桌面端"
+  },
+  "labelFooter": {
+    "message": "仅本机通信 · 不走云"
+  },
+  "labelOpenSettings": {
+    "message": "在 DSH 设置里查看"
+  },
+  "labelOpenSettingsArrow": {
+    "message": "打开 DSH 设置 ↗"
+  },
+  "labelNoTab": {
+    "message": "这个页面不能操作（浏览器内部页）"
+  },
+  "labelAttach": {
+    "message": "接管"
+  },
+  "labelDetach": {
+    "message": "取消接管"
+  },
+  "labelAttachHint": {
+    "message": "让 DSH 操作浏览器时，受控页面会列在这里"
+  },
+  "labelEmptyTitle": {
+    "message": "还没有标签页被接管"
+  },
+  "labelEmptyHint": {
+    "message": "上面的「接管」按钮会把当前页交给 DSH"
+  },
+  "labelStop": {
+    "message": "紧急停止"
+  },
+  "labelPageProtected": {
+    "message": "这个页面受保护（浏览器内部页 / 支付页 / 本地管理后台），不能接管"
+  },
+  "labelUntitled": {
+    "message": "未命名标签页"
+  }
+}

@@ -1,0 +1,6 @@
+/* DSH 浏览器操控 - 页面内视觉反馈 */
+.dbb-flash {
+  outline: 2px solid #12b886 !important;
+  outline-offset: 2px !important;
+  transition: outline-color 120ms ease-out;
+}

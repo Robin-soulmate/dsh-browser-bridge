@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH 浏览器操控</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="hero">
+    <div class="mascot" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="44" height="44">
+        <defs>
+          <linearGradient id="whale" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#8ECBF2"/>
+            <stop offset="55%" stop-color="#4F8EE0"/>
+            <stop offset="100%" stop-color="#2F5BC4"/>
+          </linearGradient>
+        </defs>
+        <path d="M10 30c0-8 7-14 16-14 10 0 16 6 16 14 0 8-6 14-16 14-9 0-16-6-16-14Z" fill="url(#whale)"/>
+        <path d="M42 27c4-5 9-6 12-3-3 1-5 3-5 6 3 0 5 2 5 5-3-2-7-2-11 1Z" fill="#2F5BC4"/>
+        <circle cx="20" cy="28" r="2.6" fill="#0F1B3C"/>
+        <circle cx="20.9" cy="27.2" r="0.9" fill="#FFFFFF"/>
+        <path d="M24 36c3 2 6 2 9 0" stroke="#0F1B3C" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M12 22c2-2 5-3 8-3" stroke="#D8ECFB" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M50 12l1.6 4.4L56 18l-4.4 1.6L50 24l-1.6-4.4L44 18l4.4-1.6Z" fill="#FFD66B"/>
+      </svg>
+    </div>
+    <div class="hero-text">
+      <h1>DSH <span class="beta">Beta</span></h1>
+      <p class="tagline">Ciallo～(∠·ω&lt;)⌒★ 跟着鲸鱼娘一起冲浪</p>
+    </div>
+    <span id="status-pill" class="pill connecting">
+      <i class="dot"></i><span id="status-text">连接中…</span>
+    </span>
+  </header>
+
+  <main>
+    <!-- 未配对 -->
+    <section id="view-connect" class="view" hidden>
+      <div class="card">
+        <h2 class="card-title" data-i18n="labelPairTitle">需要配对</h2>
+        <p class="hint" data-i18n="labelPairHint">在 DSH 的「设置 → 浏览器操控」里生成 6 位配对码，填在下面。</p>
+        <div class="pair-row">
+          <input id="pair-code" class="code-input" inputmode="numeric" autocomplete="one-time-code"
+                 maxlength="6" placeholder="000000" aria-label="配对码" data-i18n-placeholder="labelPairPlaceholder">
+          <button id="pair-btn" class="btn primary" data-i18n="labelPairButton">配对</button>
+        </div>
+        <p id="pair-error" class="error" hidden></p>
+      </div>
+      <div class="row spread">
+        <button id="rescan-btn" class="btn ghost" data-i18n="labelRescan">重新扫描本机</button>
+        <button id="open-settings" class="btn link" data-i18n="labelOpenSettingsArrow">打开 DSH 设置 ↗</button>
+      </div>
+      <p class="muted small" data-i18n="labelNoDsh">还没有装 DSH？先打开 DSH 桌面端，再回到这里配对。</p>
+    </section>
+
+    <!-- 已配对 -->
+    <section id="view-connected" class="view" hidden>
+      <div class="card current">
+        <div class="current-text">
+          <span class="label" data-i18n="labelCurrentTab">当前标签页</span>
+          <strong id="current-title">—</strong>
+          <span id="current-url" class="muted small ellipsis">—</span>
+        </div>
+        <button id="attach-btn" class="btn" data-i18n="labelAttach">接管</button>
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n="labelControlled">受控标签页</h2>
+        <span id="attached-count" class="count">0</span>
+      </div>
+      <ul id="attached-list" class="tab-list"></ul>
+      <div id="empty-state" class="empty">
+        <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true">
+          <path d="M10 30c0-8 7-14 16-14 10 0 16 6 16 14 0 8-6 14-16 14-9 0-16-6-16-14Z" fill="none" stroke="#9DBEE6" stroke-width="2.4"/>
+          <circle cx="20" cy="28" r="2" fill="#9DBEE6"/>
+          <path d="M42 27c4-5 9-6 12-3-3 1-5 3-5 6" fill="none" stroke="#9DBEE6" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <p data-i18n="labelEmptyTitle">还没有标签页被接管</p>
+        <span data-i18n="labelEmptyHint">上面的「接管」按钮会把当前页交给 DSH</span>
+      </div>
+
+      <div class="card controls">
+        <div class="switch-row">
+          <div>
+            <strong data-i18n="labelAllowControl">允许操作页面</strong>
+            <span class="muted small" data-i18n="labelAllowControlHint">关掉后 DSH 只能读取，不能点击输入</span>
+          </div>
+          <button id="control-switch" class="switch" role="switch" aria-checked="true" aria-label="允许操作页面">
+            <i></i>
+          </button>
+        </div>
+        <div class="row spread meta">
+          <span id="server-info" class="muted small">—</span>
+          <button id="unpair-btn" class="btn link danger" data-i18n="labelUnpair">解除配对</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="error-bar" class="error-bar" hidden></div>
+  </main>
+
+  <footer>
+    <span id="footer-text" class="muted small" data-i18n="labelFooter">仅本机通信</span>
+    <button id="stop-btn" class="btn tiny danger" data-i18n="labelStop">紧急停止</button>
+  </footer>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>

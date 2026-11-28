@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Browser Control",
+    "description": "Let DSH drive your local browser: open pages, read content, click and type — everything over 127.0.0.1 only."
+  }
+}
