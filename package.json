@@ -1,5 +1,5 @@
 {
-  "name": "dsh-browser-bridge",
+  "name": "@robinlover/dsh-browser-bridge",
   "version": "1.0.0",
   "description": "DSH 浏览器操控：本机 WebSocket 桥 + Chromium 扩展，让鲸鱼娘替你读页面、点按钮、填表单。",
   "type": "module",
@@ -20,8 +20,12 @@
     "cordis.patch.yml",
     "locale",
     "icon.png",
+    "assets",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22"
   },

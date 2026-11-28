@@ -16,6 +16,19 @@
 | DSH 插件（本包） | 在本机起 WebSocket 服务（48620–48630）、注册 `browser` 工具、提供设置页 UI |
 | 浏览器扩展 `extension/` | MV3 扩展：把 `chrome.tabs` / 页面脚本能力暴露给桌面端 |
 
+## 安装
+
+```bash
+# 从 npm 装（推荐，带版本号）
+dsh plugin --profile web add npm:@robinlover/dsh-browser-bridge
+
+# 或直接从源码装
+dsh plugin --profile web add github:Robin-soulmate/dsh-browser-bridge
+```
+
+装好后 DSH 设置里会多出「浏览器操控」一页，接着按下面的「安装扩展」把 `extension/` 目录加载进浏览器，
+再把设置页显示的 6 位配对码填进扩展弹窗即可。
+
 ## 数据与端口
 
 - 数据目录：`%LOCALAPPDATA%\DSH\browser-bridge`（`state.json`、`audit.log`、`screenshots/`）
@@ -54,6 +67,18 @@ snapshot click fill type press scroll wait screenshot navigate back forward relo
 - `page.evaluate` 默认关闭
 - 三处停止入口：设置页总开关、扩展弹窗「紧急停止」、快捷键 `Ctrl+Shift+.`
 - 审计环形缓冲 200 条，落盘 `audit.log`
+
+## 和常见桥接做法不同的地方
+
+同类插件往往把 WebSocket 直接挂在 DSH 自己的 Web 端口上、也不做鉴权：本机任何程序连上就能冒充浏览器，
+给模型喂任意页面内容；一旦把 DSH 的 Web 端口通过隧道暴露出去，这个口子会跟着一起暴露。本插件的取舍是：
+
+- **单独开 loopback 端口**（`127.0.0.1:48620-48630`），DSH 端口上只留只读的 `/browser-bridge/state`
+- **配对码换 token** 才能收发指令，错码限流，可一键解除配对
+- **一次性 ref**：快照给元素打 `data-dsh-ref`，下一页快照即失效，避免模型拿旧引用点到别处；
+  点击前还会做 `elementFromPoint` 命中检测，被遮挡时报 `NOT_HITTABLE` 而不是硬点
+- **「只看不点」模式**：关掉「允许执行点击与输入」后只剩读页面 / 截图 / 等待
+- **站点黑名单**：银行、支付、`chrome://`、`file:`、本机管理后台一律 `BLOCKED_SITE`
 
 ## 测试
 

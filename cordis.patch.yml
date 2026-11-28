@@ -5,7 +5,7 @@
 #
 # 配置项（在 profile 的 cordis.patch.yml 里覆盖本行）：
 #   - id: browser-bridge
-#     name: 'dsh-browser-bridge'
+#     name: '@robinlover/dsh-browser-bridge'
 #     config:
 #       enabled: true          # 总开关（默认 true）
 #       port: 48620            # 起始端口，占用时向后找 10 个
@@ -13,7 +13,7 @@
 #       maxSnapshotChars: 120000
 - insert:
     - id: browser-bridge
-      name: 'dsh-browser-bridge'
+      name: '@robinlover/dsh-browser-bridge'
       config:
         enabled: true
         port: 48620

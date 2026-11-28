@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 校验 package.json
+        run: node -e "const p=require('./package.json'); if(!p.name||!p.dsh?.bundle?.patch) throw new Error('bad manifest'); console.log('package.json ok:', p.name)"
+
+      - name: 语法检查（宿主）
+        run: |
+          node --check index.js
+          node --check client.js
+          for f in lib/*.js; do node --check "$f"; done
+
+      - name: 语法检查（扩展）
+        run: |
+          for f in extension/background/*.js extension/content/*.js extension/popup/*.js; do node --check "$f"; done
+
+      - name: 校验 manifest 与 locale
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8')); console.log('manifest ok')"
+          node -e "for (const f of ['locale/zh.json','locale/en.json','extension/_locales/zh_CN/messages.json','extension/_locales/en/messages.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('locales ok')"
+
+      - name: 协议测试
+        run: node tests/protocol.test.mjs
+
+      - name: 打包预检
+        run: npm pack --dry-run
